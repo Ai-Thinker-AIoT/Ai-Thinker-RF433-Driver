@@ -18,22 +18,24 @@
 
 > Directory: [`Ai-SG01-P/`](Ai-SG01-P/)
 
-| Directory | MCU / Toolchain | Contents | Project file |
+| Directory | MCU | Contents | Project file |
 |-----------|-----------------|----------|--------------|
-| [`STM32F103C8T6-AT-Command`](Ai-SG01-P/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL + Keil (ARM-ADS) | P-variant AT firmware: drives GC1131, reports power with `POWER_OFFSET 27` dB | `MDK-ARM/Ai-SG01-P.uvprojx` |
-| [`AI8051U-Demo`](Ai-SG01-P/AI8051U-Demo/) | AI8051U-34K64 / Keil C51 (C351), 33.1776 MHz | AT firmware ported to AI8051U plus PING/PONG two-board auto test | `AI8051U-AISG01.uvproj` |
-| [`AI8051U-Single-Carrier`](Ai-SG01-P/AI8051U-Single-Carrier/) | AI8051U-34K64 / Keil C51 (C351) | Same framework with `CARRIER_AUTO_ON_BOOT = 1`: unmodulated carrier right after boot | `AI8051U-AISG01.uvproj` |
-| [`STM32F103C8T6-FreeRTOS-AT-Command`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-AT-Command/) | STM32F103C8T6 / Keil MDK (ARM-GNU) + FreeRTOS | AT firmware inside a FreeRTOS task, no auto test; `gcc/` build chain included | `Project.uvprojx` |
-| [`STM32F103C8T6-FreeRTOS-Demo`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Demo/) | STM32F103C8T6 / Keil MDK + FreeRTOS | Same plus PING/PONG role (`pingpong_config.h`, default PONG), prebuilt PING/PONG hex | `Project.uvprojx` |
-| [`STM32F103C8T6-FreeRTOS-Single-Carrier`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Single-Carrier/) | STM32F103C8T6 / Keil MDK (ARM-GNU) + FreeRTOS | Locks onto an unmodulated carrier after boot for carrier / frequency / spurious tests | `Project.uvprojx` |
+| [`STM32F103C8T6-AT-Command`](Ai-SG01-P/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL | P-variant AT firmware: drives GC1131, reports power with `POWER_OFFSET 27` dB | `MDK-ARM/Ai-SG01-P.uvprojx` |
+| [`AI8051U-Demo`](Ai-SG01-P/AI8051U-Demo/) | AI8051U-34K64, 33.1776 MHz | AT firmware ported to AI8051U plus PING/PONG two-board auto test | `AI8051U-AISG01.uvproj` |
+| [`AI8051U-Single-Carrier`](Ai-SG01-P/AI8051U-Single-Carrier/) | AI8051U-34K64 | Same framework with `CARRIER_AUTO_ON_BOOT = 1`: unmodulated carrier right after boot | `AI8051U-AISG01.uvproj` |
+| [`STM32F103C8T6-FreeRTOS-AT-Command`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-AT-Command/) | STM32F103C8T6 + FreeRTOS | AT firmware inside a FreeRTOS task, no auto test | `Project.uvprojx` |
+| [`STM32F103C8T6-FreeRTOS-Demo`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Demo/) | STM32F103C8T6 + FreeRTOS | Same plus PING/PONG role (`pingpong_config.h`, default PONG), prebuilt PING/PONG hex | `Project.uvprojx` |
+| [`STM32F103C8T6-FreeRTOS-Single-Carrier`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Single-Carrier/) | STM32F103C8T6 + FreeRTOS | Locks onto an unmodulated carrier after boot for carrier / frequency / spurious tests | `Project.uvprojx` |
+| [`STM32F103C8T6-SleepMode`](Ai-SG01-P/STM32F103C8T6-SleepMode/) | STM32F103C8T6 | MCU stays awake, module boots in `SLEEP_MODE`; AT commands always available | `MDK-ARM/Ai-SG01-P.uvprojx` |
+| [`STM32F103C8T6-DeepSleepMode`](Ai-SG01-P/STM32F103C8T6-DeepSleepMode/) | STM32F103C8T6 | MCU stays awake, module boots in `DEEP_SLEEP_MODE`; use `AT+WAKEUP` to receive | `MDK-ARM/Ai-SG01-P.uvprojx` |
 
 ### [Ai-SG01](https://docs.ai-thinker.com/rf433/)
 
 > Directory: [`Ai-SG01/`](Ai-SG01/)
 
-| Directory | MCU / Toolchain | Contents | Project file |
+| Directory | MCU | Contents | Project file |
 |-----------|-----------------|----------|--------------|
-| [`STM32F103C8T6-AT-Command`](Ai-SG01/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL + Keil uVision5 (ARM-ADS) | AT-command firmware for fixed-frequency, power, range, reliability and GPIO tests; usable as a factory firmware | `MDK-ARM/Ai-SG01.uvprojx` |
+| [`STM32F103C8T6-AT-Command`](Ai-SG01/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL | AT-command firmware for fixed-frequency, power, range, reliability and GPIO tests; usable as a factory firmware | `MDK-ARM/Ai-SG01.uvprojx` |
 
 > Only [`Ai-SG01-P/STM32F103C8T6-AT-Command`](Ai-SG01-P/STM32F103C8T6-AT-Command/) carries the GC1131 front-end driver. The AI8051U and FreeRTOS ports follow the plain Ai-SG01 pinout (nRST = PB0), so the P-variant front-end stays uninitialised if they are flashed onto a P board.
 
@@ -61,6 +63,19 @@ One board as PONG, one as PING, running the auto test; `PING Tx` / `PONG Rx` cou
 Two AI8051U boards (COM10 / COM26), PING/PONG counters rising together, `Err: 0`, RSSI around -71 dBm.
 
 ![AI8051U Demo test](Assets/4.png)
+
+### Measured module current ([`STM32F103C8T6-SleepMode`](Ai-SG01-P/STM32F103C8T6-SleepMode/))
+
+Power profiler in source-measure mode, 3300 mV output, connected to the module VCC rail. The MCU stays awake in this build; only the module sleeps.
+
+| State | Average | Min / Max | Power | Window |
+|---|---|---|---|---|
+| Boot default `SLEEP_MODE` | **1.13 mA** | 1.12 / 1.14 mA | 3.73 mW, 7.25 µWh | 7 s, 100 k samples/s |
+| After `AT+WAKEUP` (`WAKE_UP_READY`) | **1.52 mA** | 1.52 / 1.52 mA | 5.02 mW, 69.70 µWh | 50 s, 100 samples/s |
+
+![SleepMode module current: 1.13 mA average](Assets/5.png)
+
+![WAKE_UP_READY module current: 1.52 mA average](Assets/6.png)
 
 ### Measured spectrum (single carrier)
 
@@ -101,7 +116,7 @@ Flash the matching firmware for the module you have: a P board with the plain fi
 
 1. Open the project file listed above in Keil uVision5 (HAL projects: Device `STM32F103C8`, Define `USE_HAL_DRIVER,STM32F103xB`).
 2. Rebuild, then flash with ST-LINK (SWCLK / SWDIO / 3V3 / GND); AI8051U needs STC-ISP plus a cold start.
-3. FreeRTOS variants can be built from the command line with `gcc/build.ps1` / `build.cmd` (details in each project README).
+3. Command-line build scripts are available in each project (`build.cmd`).
 4. AT command set: [`docs/Ai-SG01-AT-Commands.docx`](docs/Ai-SG01-AT-Commands.docx) and [`docs/Ai-SG01-P-AT-Commands.docx`](docs/Ai-SG01-P-AT-Commands.docx).
 5. Wiring notes: [`docs/wiring.zh-CN.md`](docs/wiring.zh-CN.md).
 
@@ -117,7 +132,3 @@ Flash the matching firmware for the module you have: a P board with the plain fi
 
 ---
 
-## 5. Notes
-
-- The power printed over AT is the chip setting plus the P-variant offset, not a calibrated absolute power; measure with a spectrum analyser for compliance work.
-- Single-carrier (CW) is unmodulated and shows one spectral line only — it cannot be used to demonstrate occupied bandwidth (OBW).

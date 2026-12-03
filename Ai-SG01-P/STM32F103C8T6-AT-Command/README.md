@@ -72,8 +72,3 @@ The AT command set is identical to the Ai-SG01 version (`AT+RFMODE`, `AT+FREQUEN
 3. Flash with ST-LINK: 3V3 / SWCLK / SWDIO / GND.
 4. On power-up the UART should print the firmware version and the GC1131 init result; send `AT+HELP` to verify.
 
-## 6. Notes
-
-- Do **not** flash this firmware onto a plain Ai-SG01: it drives CPS/CSD/CTX pins that do not exist there, so the front-end state cannot be confirmed.
-- Power reading = chip setting + 27 dB offset. It is for side-by-side comparison within the same model, not a calibrated absolute value; certification measurements must be taken with a spectrum analyser.
-- The version without the front end is in [`../../Ai-SG01/STM32F103C8T6-AT-Command/`](../../Ai-SG01/STM32F103C8T6-AT-Command/).

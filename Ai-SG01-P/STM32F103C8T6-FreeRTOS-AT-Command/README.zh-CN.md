@@ -6,7 +6,7 @@
 
 - 模组：Ai-SG01（PAN3120，按普通版引脚定义：nRST = PB0，不含 GC1131 前端驱动）
 - MCU：STM32F103C8T6，HSE 8 MHz → PLL ×9 → 72 MHz
-- 工程：Keil MDK（**ARM-GNU / arm-none-eabi-gcc** 工具链），`Project.uvprojx`，Device `STM32F103C8`
+- 工程：Keil MDK，`Project.uvprojx`，Device `STM32F103C8`
 - 调试串口：USART1 = PA9 / PA10，115200-8-N-1
 
 ---
@@ -15,7 +15,7 @@
 
 ```
 STM32F103C8T6-FreeRTOS-AT-Command/
-├── Project.uvprojx            # Keil 工程（ARM-GNU）
+├── Project.uvprojx            # Keil 工程
 ├── gcc/                       # startup_stm32f10x_md.s、stm32f103c8.ld、syscalls.c、build.ps1
 ├── Start/                     # core_cm3、system_stm32f10x
 ├── Library/                   # STM32F10x 标准外设库
@@ -59,7 +59,7 @@ STM32F103C8T6-FreeRTOS-AT-Command/
 
 ## 5. 编译与烧录
 
-1. Keil 打开 `Project.uvprojx`（已配置 ARM-GNU 工具链，启动文件与链接脚本都在 [`gcc/`](gcc/)）。
+1. Keil 打开 `Project.uvprojx`（启动文件与链接脚本都在 [`gcc/`](gcc/)）。
 2. 命令行可复现构建：
 
 ```powershell
@@ -67,7 +67,7 @@ powershell -ExecutionPolicy Bypass -File .\gcc\build.ps1
 ```
 
 3. 产物 `Objects/Project.elf` / `Project.hex`；ST-LINK 下载后先看串口 `bsp_Init OK`。
-4. 更多 GCC 构建细节见 [`gcc/README.md`](gcc/README.md)。
+4. 更多构建细节见 [`gcc/README.md`](gcc/README.md)。
 
 ## 6. 实测日志
 
@@ -78,7 +78,3 @@ powershell -ExecutionPolicy Bypass -File .\gcc\build.ps1
 - 配置区打印说明 `DeviceConfig_Load()` 正常，Flash 里的 CRC `0x049B` 与结构体匹配。
 - 左右两侧 `Cnt` 连续增长、`Err_Cnt` 保持 0，说明 FreeRTOS 任务里跑 AT 固件时串口与射频都没被调度打断。
 
-## 7. 备注
-
-- 本工程按**普通 Ai-SG01** 引脚（nRST PB0）定义，未包含 GC1131 前端驱动；烧到 Ai-SG01-P 时前端不会被初始化，收发功率与旁路状态都不可控。
-- 中断向量由 [`gcc/startup_stm32f10x_md.s`](gcc/startup_stm32f10x_md.s) 与 FreeRTOS 端口接管，不要在 `stm32f10x_it.c` 里重复实现 `SVC/PendSV/SysTick`。

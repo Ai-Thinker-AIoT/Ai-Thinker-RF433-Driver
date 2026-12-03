@@ -72,8 +72,3 @@ AT 指令集与 Ai-SG01 版一致（`AT+RFMODE`、`AT+FREQUENCYBASE`、`AT+DATAR
 3. ST-LINK 烧录，3V3 / SWCLK / SWDIO / GND。
 4. 上电串口应能看到固件版本与 GC1131 初始化结果，再发 `AT+HELP` 验证。
 
-## 6. 备注
-
-- **不要**把本固件烧到普通 Ai-SG01：它会去驱动不存在的 CPS/CSD/CTX 引脚，前端状态无法确认。
-- 功率读数 = 芯片设定 + 27 dB 偏移，只用于同型号横向比较，不是校准后的绝对功率；认证测试须用频谱仪实测。
-- 无前端版工程见 [`../../Ai-SG01/STM32F103C8T6-AT-Command/`](../../Ai-SG01/STM32F103C8T6-AT-Command/)。

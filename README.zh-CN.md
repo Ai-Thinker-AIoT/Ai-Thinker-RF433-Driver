@@ -18,22 +18,24 @@
 
 > 目录：[`Ai-SG01-P/`](Ai-SG01-P/)
 
-| 目录 | MCU / 工具链 | 内容 | 工程文件 |
+| 目录 | MCU | 内容 | 工程文件 |
 |------|--------------|------|----------|
-| [`STM32F103C8T6-AT-Command`](Ai-SG01-P/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL + Keil（ARM-ADS） | P 版 AT 固件：额外驱动 GC1131，功率按 `POWER_OFFSET 27` dB 上报 | `MDK-ARM/Ai-SG01-P.uvprojx` |
-| [`AI8051U-Demo`](Ai-SG01-P/AI8051U-Demo/) | AI8051U-34K64 / Keil C51（C351），33.1776 MHz | AI8051U 上的 AT 固件移植 + PING/PONG 双板自动对测 | `AI8051U-AISG01.uvproj` |
-| [`AI8051U-Single-Carrier`](Ai-SG01-P/AI8051U-Single-Carrier/) | AI8051U-34K64 / Keil C51（C351） | 同上框架，`CARRIER_AUTO_ON_BOOT = 1`，上电即未调制单载波 | `AI8051U-AISG01.uvproj` |
-| [`STM32F103C8T6-FreeRTOS-AT-Command`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-AT-Command/) | STM32F103C8T6 / Keil MDK（ARM-GNU）+ FreeRTOS | AT 固件跑在 FreeRTOS 任务内，纯 AT、无自动对测；含 `gcc/` 构建链 | `Project.uvprojx` |
-| [`STM32F103C8T6-FreeRTOS-Demo`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Demo/) | STM32F103C8T6 / Keil MDK + FreeRTOS | 同上 + PING/PONG 角色（`pingpong_config.h` 默认 PONG），附预编译 PING/PONG hex | `Project.uvprojx` |
-| [`STM32F103C8T6-FreeRTOS-Single-Carrier`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Single-Carrier/) | STM32F103C8T6 / Keil MDK（ARM-GNU）+ FreeRTOS | 上电锁定未调制单载波，用于载波/频率容限/杂散测试 | `Project.uvprojx` |
+| [`STM32F103C8T6-AT-Command`](Ai-SG01-P/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL | P 版 AT 固件：额外驱动 GC1131，功率按 `POWER_OFFSET 27` dB 上报 | `MDK-ARM/Ai-SG01-P.uvprojx` |
+| [`AI8051U-Demo`](Ai-SG01-P/AI8051U-Demo/) | AI8051U-34K64，33.1776 MHz | AI8051U 上的 AT 固件移植 + PING/PONG 双板自动对测 | `AI8051U-AISG01.uvproj` |
+| [`AI8051U-Single-Carrier`](Ai-SG01-P/AI8051U-Single-Carrier/) | AI8051U-34K64 | 同上框架，`CARRIER_AUTO_ON_BOOT = 1`，上电即未调制单载波 | `AI8051U-AISG01.uvproj` |
+| [`STM32F103C8T6-FreeRTOS-AT-Command`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-AT-Command/) | STM32F103C8T6 + FreeRTOS | AT 固件跑在 FreeRTOS 任务内，纯 AT、无自动对测 | `Project.uvprojx` |
+| [`STM32F103C8T6-FreeRTOS-Demo`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Demo/) | STM32F103C8T6 + FreeRTOS | 同上 + PING/PONG 角色（`pingpong_config.h` 默认 PONG），附预编译 PING/PONG hex | `Project.uvprojx` |
+| [`STM32F103C8T6-FreeRTOS-Single-Carrier`](Ai-SG01-P/STM32F103C8T6-FreeRTOS-Single-Carrier/) | STM32F103C8T6 + FreeRTOS | 上电锁定未调制单载波，用于载波/频率容限/杂散测试 | `Project.uvprojx` |
+| [`STM32F103C8T6-SleepMode`](Ai-SG01-P/STM32F103C8T6-SleepMode/) | STM32F103C8T6 | MCU 不睡，模组上电进 `SLEEP_MODE`，AT 指令随时可用 | `MDK-ARM/Ai-SG01-P.uvprojx` |
+| [`STM32F103C8T6-DeepSleepMode`](Ai-SG01-P/STM32F103C8T6-DeepSleepMode/) | STM32F103C8T6 | MCU 不睡，模组上电进 `DEEP_SLEEP_MODE`，需 `AT+WAKEUP` 才能接收 | `MDK-ARM/Ai-SG01-P.uvprojx` |
 
 ### [Ai-SG01](https://docs.ai-thinker.com/rf433/)
 
 > 目录：[`Ai-SG01/`](Ai-SG01/)
 
-| 目录 | MCU / 工具链 | 内容 | 工程文件 |
+| 目录 | MCU | 内容 | 工程文件 |
 |------|--------------|------|----------|
-| [`STM32F103C8T6-AT-Command`](Ai-SG01/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL + Keil uVision5（ARM-ADS） | AT 指令固件，可做定频、功耗、拉距、可靠性、GPIO 测试，可作出厂固件 | `MDK-ARM/Ai-SG01.uvprojx` |
+| [`STM32F103C8T6-AT-Command`](Ai-SG01/STM32F103C8T6-AT-Command/) | STM32F103C8T6 / STM32Cube HAL | AT 指令固件，可做定频、功耗、拉距、可靠性、GPIO 测试，可作出厂固件 | `MDK-ARM/Ai-SG01.uvprojx` |
 
 > 只有 [`Ai-SG01-P/STM32F103C8T6-AT-Command`](Ai-SG01-P/STM32F103C8T6-AT-Command/) 带 GC1131 前端驱动；Ai8051U 与 FreeRTOS 几个移植工程沿用普通 Ai-SG01 的引脚定义（nRST = PB0），烧到 P 版硬件时前端不会被初始化。
 
@@ -61,6 +63,19 @@
 两块 AI8051U 板（COM10 / COM26）PING/PONG 计数同步增长，`Err: 0`，RSSI 约 -71 dBm。
 
 ![AI8051U Demo 对测](Assets/4.png)
+
+### 模组电流实测（[`STM32F103C8T6-SleepMode`](Ai-SG01-P/STM32F103C8T6-SleepMode/)）
+
+功耗仪置于源测量模式、输出 3300 mV，串在模组 VCC 上。该版本 MCU 不睡，只有模组睡眠。
+
+| 状态 | 平均 | 最小 / 最大 | 功率 | 采样窗口 |
+|---|---|---|---|---|
+| 上电默认 `SLEEP_MODE` | **1.13 mA** | 1.12 / 1.14 mA | 3.73 mW，7.25 µWh | 7 s，100000 次/秒 |
+| 发 `AT+WAKEUP` 后（`WAKE_UP_READY`） | **1.52 mA** | 1.52 / 1.52 mA | 5.02 mW，69.70 µWh | 50 s，100 次/秒 |
+
+![SleepMode 模组电流：平均 1.13 mA](Assets/5.png)
+
+![WAKE_UP_READY 模组电流：平均 1.52 mA](Assets/6.png)
 
 ### 频谱实测（单载波）
 
@@ -101,7 +116,7 @@ Keysight 扫频式频谱仪，Ref 30 dBm / 10 dB/div / 衰减 40 dB、Span 25 kH
 
 1. Keil uVision5 打开各工程表里列出的工程文件（HAL 工程 Device = `STM32F103C8`，Define = `USE_HAL_DRIVER,STM32F103xB`）。
 2. Rebuild 后用 ST-LINK 烧录（SWCLK / SWDIO / 3V3 / GND）；AI8051U 用 STC-ISP 下载并冷启动。
-3. FreeRTOS 工程可用 `gcc/build.ps1` / `build.cmd` 做命令行构建（细节见各工程 README）。
+3. 各工程目录提供 `build.cmd` 命令行构建脚本。
 4. AT 指令手册：[`docs/Ai-SG01-AT-Commands.docx`](docs/Ai-SG01-AT-Commands.docx)、[`docs/Ai-SG01-P-AT-Commands.docx`](docs/Ai-SG01-P-AT-Commands.docx)。
 5. 接线说明：[`docs/wiring.zh-CN.md`](docs/wiring.zh-CN.md)。
 
@@ -117,7 +132,3 @@ Keysight 扫频式频谱仪，Ref 30 dBm / 10 dB/div / 衰减 40 dB、Span 25 kH
 
 ---
 
-## 5. 说明
-
-- AT 指令打印的功率是芯片设定值叠加 P 版偏移，不是校准过的绝对功率；做认证或对比测试请用频谱仪实测。
-- 单载波（CW）是未调制信号，只有单根谱线，不能用来论证占用带宽（OBW）。

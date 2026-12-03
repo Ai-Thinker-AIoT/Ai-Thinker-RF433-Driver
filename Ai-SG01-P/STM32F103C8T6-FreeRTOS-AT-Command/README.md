@@ -6,7 +6,7 @@ The Ai-SG01 AT firmware moved unchanged into a FreeRTOS task: `bsp_Init()` runs 
 
 - Module: Ai-SG01 (PAN3120, plain-version pinout: nRST = PB0, no GC1131 front-end driver)
 - MCU: STM32F103C8T6, HSE 8 MHz → PLL ×9 → 72 MHz
-- Project: Keil MDK (**ARM-GNU / arm-none-eabi-gcc** toolchain), `Project.uvprojx`, Device `STM32F103C8`
+- Project: Keil MDK, `Project.uvprojx`, Device `STM32F103C8`
 - Debug UART: USART1 = PA9 / PA10, 115200-8-N-1
 
 ---
@@ -15,7 +15,7 @@ The Ai-SG01 AT firmware moved unchanged into a FreeRTOS task: `bsp_Init()` runs 
 
 ```
 STM32F103C8T6-FreeRTOS-AT-Command/
-├── Project.uvprojx            # Keil project (ARM-GNU)
+├── Project.uvprojx            # Keil project
 ├── gcc/                       # startup_stm32f10x_md.s, stm32f103c8.ld, syscalls.c, build.ps1
 ├── Start/                     # core_cm3, system_stm32f10x
 ├── Library/                   # STM32F10x standard peripheral library
@@ -59,7 +59,7 @@ STM32F103C8T6-FreeRTOS-AT-Command/
 
 ## 5. Build and flash
 
-1. Open `Project.uvprojx` in Keil (ARM-GNU toolchain already configured; the startup file and linker script are in [`gcc/`](gcc/)).
+1. Open `Project.uvprojx` in Keil (the startup file and linker script are in [`gcc/`](gcc/)).
 2. Reproducible command-line build:
 
 ```powershell
@@ -67,7 +67,7 @@ powershell -ExecutionPolicy Bypass -File .\gcc\build.ps1
 ```
 
 3. Output `Objects/Project.elf` / `Project.hex`; after ST-LINK download check the UART for `bsp_Init OK`.
-4. More GCC build details in [`gcc/README.md`](gcc/README.md).
+4. More build details in [`gcc/README.md`](gcc/README.md).
 
 ## 6. Measured log
 
@@ -78,7 +78,3 @@ Each board runs one copy of the firmware; at power-up the config is read back fr
 - The config block printing normally shows that `DeviceConfig_Load()` works and that the Flash CRC `0x049B` matches the structure.
 - `Cnt` grows continuously on both sides and `Err_Cnt` stays 0, so the scheduler does not disturb UART or RF inside the FreeRTOS task.
 
-## 7. Notes
-
-- This project uses the **plain Ai-SG01** pinout (nRST PB0) and does not include the GC1131 front-end driver; flashed onto an Ai-SG01-P the front end is never initialised, so TX power and bypass state are uncontrolled.
-- Interrupt vectors are taken over by [`gcc/startup_stm32f10x_md.s`](gcc/startup_stm32f10x_md.s) and the FreeRTOS port; do not implement `SVC/PendSV/SysTick` again in `stm32f10x_it.c`.

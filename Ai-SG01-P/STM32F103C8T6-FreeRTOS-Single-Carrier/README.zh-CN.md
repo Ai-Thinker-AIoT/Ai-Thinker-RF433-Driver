@@ -6,7 +6,7 @@ FreeRTOS + AT 固件，打开 `CARRIER_AUTO_ON_BOOT` 后**上电直接进入未�
 
 - 模组：Ai-SG01（PAN3120，普通版引脚：nRST = PB0，不含 GC1131 前端驱动）
 - MCU：STM32F103C8T6，72 MHz
-- 工程：Keil MDK，`Project.uvprojx`，ARM-GNU 工具链
+- 工程：Keil MDK，`Project.uvprojx`
 - 串口：USART1 = PA9 / PA10，115200-8-N-1
 
 ---
@@ -16,7 +16,7 @@ FreeRTOS + AT 固件，打开 `CARRIER_AUTO_ON_BOOT` 后**上电直接进入未�
 ```
 STM32F103C8T6-FreeRTOS-Single-Carrier/
 ├── Project.uvprojx
-├── build.cmd                  # 一键 GCC 构建（clean 参数可全量重编）
+├── build.cmd                  # 一键编译（clean 参数可全量重编）
 ├── gcc/                       # 启动文件、链接脚本、syscalls、build.ps1 + 构建日志
 ├── Start/ Library/ hal_compat/
 ├── BSP/ PAN312x/ FreeRTOS/
@@ -88,8 +88,3 @@ Keysight 扫频式频谱仪，Ref 30 dBm / 10 dB/div / 衰减 40 dB，中心 490
 - 比 AI8051U 单载波工程高约 1.2 dB，比较时保持同一块板、同一天线、同一功率档。
 - 实测频点比设定低约 2.4 kHz，属晶振误差，报告按实测值记录。
 
-## 7. 备注
-
-- 未调制载波只有单根谱线，**不能**用来测占用带宽；OBW 需要调制连续发射，本工程不提供。
-- 已存过 Flash 配置的板子会读回旧频点/功率，换参数先 `AT+CONFIGRESET` 或改 `DeviceConfig_Init()` 默认值再烧。
-- 本工程按普通 Ai-SG01 引脚定义，不含 GC1131 前端驱动；P 版硬件请用 [`../STM32F103C8T6-AT-Command/`](../STM32F103C8T6-AT-Command/)。

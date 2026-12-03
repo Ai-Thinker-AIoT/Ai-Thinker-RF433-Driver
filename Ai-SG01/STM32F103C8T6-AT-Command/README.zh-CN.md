@@ -6,7 +6,7 @@
 
 - 模组：Ai-SG01（PAN3120，磐启微 Sub-1G 收发器，无射频前端）
 - MCU：STM32F103C8T6，HSE 8 MHz → PLL ×9 → 72 MHz
-- 工程：STM32CubeMX 生成 + Keil uVision5（`ARM-ADS` 工具链），`MDK-ARM/Ai-SG01.uvprojx`
+- 工程：STM32CubeMX 生成 + Keil uVision5，`MDK-ARM/Ai-SG01.uvprojx`
 - 调试串口：USART1 = PA9(TX) / PA10(RX)，115200-8-N-1
 - 固件版本：`V4.18_P1.1.2`
 
@@ -74,8 +74,3 @@ USART1：PA9 / PA10。完整对照表见仓库根目录 [`docs/wiring.zh-CN.md`]
 3. ST-LINK 烧录：3V3 / SWCLK / SWDIO / GND，与 LoRa-Kit 底板 pin2pin 连接。
 4. 上电后串口 115200 打印启动信息，发送 `AT` 或 `AT+HELP` 确认链路。
 
-## 6. 备注
-
-- 本工程是 Ai-SG01 与 Ai-SG01-P 共用的 AT 框架来源；P 版固件见 [`../../Ai-SG01-P/STM32F103C8T6-AT-Command/`](../../Ai-SG01-P/STM32F103C8T6-AT-Command/)，差异在 GC1131 前端与功率口径。
-- 底板为 LoRa-Kit V1.0.0 + Ai-SG01 转接板，pin2pin 连接。
-- `pull_distance_test_firmware.c` 只是留档参考，不参与编译；做拉距测试时自行替换 `at_command_firmware.c` 入工程。

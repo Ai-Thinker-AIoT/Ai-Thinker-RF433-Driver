@@ -64,7 +64,7 @@ STM32F103C8T6-FreeRTOS-Demo/
 ## 5. 编译与烧录
 
 1. Keil 打开 `Project.uvprojx`，按 `PINGPONG_ROLE` 编两块固件；或用预编译 hex 直接烧。
-2. `build.cmd` 是 GCC 命令行脚本（`build.cmd 0` / `build.cmd 1`），但它调用 `gcc/build.ps1`，**本工程未随附 `gcc/` 目录**；要用命令行构建，先从 [`../STM32F103C8T6-FreeRTOS-AT-Command/gcc/`](../STM32F103C8T6-FreeRTOS-AT-Command/gcc/) 复制一份过来。
+2. `build.cmd` 是命令行脚本（`build.cmd 0` / `build.cmd 1`），但它调用 `gcc/build.ps1`，**本工程未随附 `gcc/` 目录**；要用命令行构建，先从 [`../STM32F103C8T6-FreeRTOS-AT-Command/gcc/`](../STM32F103C8T6-FreeRTOS-AT-Command/gcc/) 复制一份过来。
 3. ST-LINK 烧录后看串口收发计数：PING 侧发、PONG 侧回，计数同步增长即链路正常。
 
 ## 6. 实测日志
@@ -76,7 +76,3 @@ STM32F103C8T6-FreeRTOS-Demo/
 - 日志里的 `[DBG]` 行是包级调试输出（mask、FIFO 指针、IRQ 状态、tries），只在调试期打开。
 - 左右两侧计数长期保持同步、没有丢包跳号，即链路稳定。
 
-## 7. 备注
-
-- 本工程按普通 Ai-SG01 引脚定义，不含 GC1131 前端驱动；P 版硬件请用 [`../STM32F103C8T6-AT-Command/`](../STM32F103C8T6-AT-Command/)。
-- 单载波测试见 [`../STM32F103C8T6-FreeRTOS-Single-Carrier/`](../STM32F103C8T6-FreeRTOS-Single-Carrier/)；纯 AT 版见 [`../STM32F103C8T6-FreeRTOS-AT-Command/`](../STM32F103C8T6-FreeRTOS-AT-Command/)。

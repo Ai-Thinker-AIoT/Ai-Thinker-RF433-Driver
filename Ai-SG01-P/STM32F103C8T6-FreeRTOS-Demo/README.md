@@ -64,7 +64,7 @@ STM32F103C8T6-FreeRTOS-Demo/
 ## 5. Build and flash
 
 1. Open `Project.uvprojx` in Keil and build two images by `PINGPONG_ROLE`, or flash the prebuilt hex files.
-2. `build.cmd` is the GCC command-line script (`build.cmd 0` / `build.cmd 1`), but it calls `gcc/build.ps1` and **this project does not ship a `gcc/` directory**; to build from the command line, copy it from [`../STM32F103C8T6-FreeRTOS-AT-Command/gcc/`](../STM32F103C8T6-FreeRTOS-AT-Command/gcc/) first.
+2. `build.cmd` is the command-line script (`build.cmd 0` / `build.cmd 1`), but it calls `gcc/build.ps1` and **this project does not ship a `gcc/` directory**; to build from the command line, copy it from [`../STM32F103C8T6-FreeRTOS-AT-Command/gcc/`](../STM32F103C8T6-FreeRTOS-AT-Command/gcc/) first.
 3. After ST-LINK download watch the counters: PING transmits, PONG replies, and matched growth means the link is healthy.
 
 ## 6. Measured log
@@ -76,7 +76,3 @@ One board flashed with PONG and one with PING start automatically: `Demo auto-st
 - The `[DBG]` lines are packet-level debug output (mask, FIFO pointer, IRQ state, tries) and are enabled only during debugging.
 - The two counters stay in step over a long run with no skipped packets, which indicates a stable link.
 
-## 7. Notes
-
-- This project uses the plain Ai-SG01 pinout and does not include the GC1131 front-end driver; for P-variant hardware use [`../STM32F103C8T6-AT-Command/`](../STM32F103C8T6-AT-Command/).
-- CW testing: [`../STM32F103C8T6-FreeRTOS-Single-Carrier/`](../STM32F103C8T6-FreeRTOS-Single-Carrier/); pure AT version: [`../STM32F103C8T6-FreeRTOS-AT-Command/`](../STM32F103C8T6-FreeRTOS-AT-Command/).

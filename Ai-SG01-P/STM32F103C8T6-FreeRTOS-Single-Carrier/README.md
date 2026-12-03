@@ -6,7 +6,7 @@ FreeRTOS plus the AT firmware with `CARRIER_AUTO_ON_BOOT` enabled: **on power-up
 
 - Module: Ai-SG01 (PAN3120, plain pinout: nRST = PB0, no GC1131 front-end driver)
 - MCU: STM32F103C8T6, 72 MHz
-- Project: Keil MDK, `Project.uvprojx`, ARM-GNU toolchain
+- Project: Keil MDK, `Project.uvprojx`
 - UART: USART1 = PA9 / PA10, 115200-8-N-1
 
 ---
@@ -16,7 +16,7 @@ FreeRTOS plus the AT firmware with `CARRIER_AUTO_ON_BOOT` enabled: **on power-up
 ```
 STM32F103C8T6-FreeRTOS-Single-Carrier/
 ├── Project.uvprojx
-├── build.cmd                  # one-shot GCC build (clean rebuilds all)
+├── build.cmd                  # one-shot build (clean rebuilds all)
 ├── gcc/                       # startup file, linker script, syscalls, build.ps1
 ├── Start/ Library/ hal_compat/
 ├── BSP/ PAN312x/ FreeRTOS/
@@ -88,8 +88,3 @@ Keysight swept spectrum analyser, Ref 30 dBm / 10 dB/div / 40 dB attenuation, ce
 - About 1.2 dB higher than the AI8051U single-carrier project; compare on the same board, antenna and power tier.
 - The measured frequency is about 2.4 kHz below the setting, within crystal tolerance; use the measured value in the report.
 
-## 7. Notes
-
-- An unmodulated carrier is a single line and **cannot** be used for occupied bandwidth; OBW needs continuous modulated transmission, which this project does not provide.
-- Boards that already saved a Flash config read back the old frequency/power; run `AT+CONFIGRESET` or change the `DeviceConfig_Init()` defaults before flashing.
-- This project uses the plain Ai-SG01 pinout and does not include the GC1131 front-end driver; for P-variant hardware use [`../STM32F103C8T6-AT-Command/`](../STM32F103C8T6-AT-Command/).
