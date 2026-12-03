@@ -50,13 +50,13 @@ AI8051U-Demo/
 #define PINGPONG_ROLE_DEFAULT 1   // 0 = PING 发送端，1 = PONG 接收端
 ```
 
-- 烧两块板，一块 0、一块 1，上电即自动对测：PING 先发包等回包，PONG 收到回包，循环。
-- 运行中也可用 `AT+PINGPONG 0|1` 改角色，`AT+PINGPONG?` 查询当前角色与运行状态。
+- **PINGPONG 上电自启已在源码里直接关闭**（`Source/firmware/at_command_firmware.c` 中的 `// PingPong_Test();`）。它以前每次上电都会把工厂对测参数（491.3 MHz / 10 kbps）覆盖到 Flash 配置上。需要恢复时把这行注释去掉重新编译即可。
+- 固件里的射频参数已直接写死为 490.3 MHz / 50 kbps / 25 kHz 频偏 / `POWER_20dBm`（`DeviceConfig_Init()` 和 PINGPONG 参数设置处两处都改了），上电即为正确的发射配置。`tx_mode` 默认改为 `0`，上电自动启动周期发送，不需要再敲 AT 命令。`AT+CONFIGSAVE` / `AT+CONFIGRESET` 仍可正常使用。
 - 串口会打印收发计数，用来判断链路是否稳定。
 
 ## 4. 射频参数
 
-默认与 STM32 版一致：490.3 MHz、2FSK、50 kbps、频偏 25 kHz、`POWER_LDO_0402` + `POWER_20dBm`、发包周期 50 ms；配置存 Flash 最后一页，`AT+CONFIGSAVE` / `AT+CONFIGRESET` 生效。完整 AT 表用 `AT+HELP` 打印。
+默认与 STM32 版一致：490.3 MHz、2FSK、50 kbps、频偏 25 kHz、`POWER_LDO_0402` + `POWER_20dBm`、发包周期 50 ms、`rf_mode=2`（发射）。`AT+CONFIGSAVE` 把当前参数写入 Flash 最后一页并重启；`AT+CONFIGRESET` 恢复上述默认值、保存并重启。关闭 PINGPONG 自启后，保存的参数断电不会丢。完整 AT 表用 `AT+HELP` 打印。
 
 ## 5. 编译与烧录
 
@@ -74,7 +74,3 @@ AI8051U-Demo/
 - 连续跑数百包没有出现 `Err` 非 0，说明 8051 侧软件 SPI + 中断回调在双向收发下没有丢中断。
 - 两侧计数差保持在 1 以内，属于正常在途包。
 
-## 7. 备注
-
-- 只需要 AT 指令、不要自动对测时，把角色逻辑当作普通 AT 固件用即可；单载波测试见 [`../AI8051U-Single-Carrier/`](../AI8051U-Single-Carrier/)。
-- STM32 上的同类对测见 [`../STM32F103C8T6-FreeRTOS-Demo/`](../STM32F103C8T6-FreeRTOS-Demo/)。

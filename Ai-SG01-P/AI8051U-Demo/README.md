@@ -50,13 +50,13 @@ AI8051U-Demo/
 #define PINGPONG_ROLE_DEFAULT 1   // 0 = PING sender, 1 = PONG receiver
 ```
 
-- Flash two boards, one with 0 and one with 1; they start testing automatically: PING sends and waits for a reply, PONG answers, and the loop continues.
-- At runtime `AT+PINGPONG 0|1` switches the role and `AT+PINGPONG?` queries the role and running state.
+- **PINGPONG auto-start is disabled in the source** (`// PingPong_Test();` in `Source/firmware/at_command_firmware.c`). It used to force the factory-test RF values (491.3 MHz / 10 kbps) over the saved Flash config on every boot. To re-enable it, uncomment that line and rebuild.
+- The RF parameters are hardcoded in the firmware to 490.3 MHz / 50 kbps / 25 kHz deviation / `POWER_20dBm` in `DeviceConfig_Init()` and in the PINGPONG setup block, so the board boots with the correct TX settings. `tx_mode` defaults to `0` so the periodic TX timer starts automatically at boot — no AT command is needed to begin transmitting. `AT+CONFIGSAVE` / `AT+CONFIGRESET` still work as usual.
 - The UART prints TX/RX counters so you can judge link stability.
 
 ## 4. RF settings
 
-Same defaults as the STM32 version: 490.3 MHz, 2FSK, 50 kbps, 25 kHz deviation, `POWER_LDO_0402` + `POWER_20dBm`, 50 ms TX period; the config is stored in the last Flash page and applied by `AT+CONFIGSAVE` / `AT+CONFIGRESET`. `AT+HELP` prints the full AT table.
+Same defaults as the STM32 version: 490.3 MHz, 2FSK, 50 kbps, 25 kHz deviation, `POWER_LDO_0402` + `POWER_20dBm`, 50 ms TX period, `rf_mode=2` (TX). `AT+CONFIGSAVE` writes the current settings to the last Flash page and reboots; `AT+CONFIGRESET` restores these defaults, saves and reboots. With PINGPONG auto-start disabled the saved values survive power cycles. `AT+HELP` prints the full AT table.
 
 ## 5. Build and flash
 

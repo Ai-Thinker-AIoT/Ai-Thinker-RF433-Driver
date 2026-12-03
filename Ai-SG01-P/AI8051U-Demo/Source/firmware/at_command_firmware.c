@@ -719,8 +719,8 @@ static void AT_Toggle_DataRate(const char* params)
 										device_config.RadioInit.RxDeviation = device_config.RadioInit.DataRate / 2;
 										device_config.RadioInit.TxDeviation = device_config.RadioInit.DataRate / 2;
 								} else{
-										device_config.RadioInit.RxDeviation = 10000;
-										device_config.RadioInit.TxDeviation = 10000;
+										device_config.RadioInit.RxDeviation = 25000;
+										device_config.RadioInit.TxDeviation = 25000;
 								}
 								PAN312x_RadioInit(&device_config.RadioInit);	
 //								__PAN312x_Enter_Status();
@@ -1359,16 +1359,16 @@ static void AT_Factory_Test_Master(const char* params)
 {
 				// �������������ṹ�壨��������ֽڣ�
 	
-    device_config.RadioInit.FrequencyBase = 491300000;
+    device_config.RadioInit.FrequencyBase = 490300000;
 //    device_config.RadioInit.FrequencyStep = 0;
 //    device_config.RadioInit.FrequencyChannelNumber = 0;
 //    device_config.RadioInit.ModulationSelect = MOD_2FSK;
-    device_config.RadioInit.DataRate = 10000;
-    device_config.RadioInit.TxDeviation = 10000;
-    device_config.RadioInit.RxDeviation = 10000;
+    device_config.RadioInit.DataRate = 50000;
+    device_config.RadioInit.TxDeviation = 25000;
+    device_config.RadioInit.RxDeviation = 25000;
     device_config.RadioInit.PowerSelect = POWER_LDO_0402;
     device_config.RadioInit.Power = POWER_20dBm;
-    device_config.tx_mode = 2;
+    device_config.tx_mode = 0;
     device_config.rf_mode = 2;
 		device_config.tx_period = 250;
 	
@@ -1463,16 +1463,16 @@ static void AT_Factory_Test_Slave(const char* params)
 		printf("Factory Test Slave\r\n");
     memset(&device_config, 0, sizeof(DeviceConfig));
 	
-    device_config.RadioInit.FrequencyBase = 491300000;
+    device_config.RadioInit.FrequencyBase = 490300000;
 //    device_config.RadioInit.FrequencyStep = 0;
 //    device_config.RadioInit.FrequencyChannelNumber = 0;
 //    device_config.RadioInit.ModulationSelect = MOD_2FSK;
-    device_config.RadioInit.DataRate = 10000;
-    device_config.RadioInit.TxDeviation = 10000;
-    device_config.RadioInit.RxDeviation = 10000;
+    device_config.RadioInit.DataRate = 50000;
+    device_config.RadioInit.TxDeviation = 25000;
+    device_config.RadioInit.RxDeviation = 25000;
     device_config.RadioInit.PowerSelect = POWER_LDO_0402;
     device_config.RadioInit.Power = POWER_20dBm;
-    device_config.tx_mode = 2;
+    device_config.tx_mode = 0;
     device_config.rf_mode = 1;
 		device_config.tx_period = 250;
 	
@@ -1701,16 +1701,16 @@ static void PingPong_Test(void)
     /* [RF] Force the exact radio parameters from the factory test that is
        proven working on these two boards (Master+Slave both use these),
        bypassing whatever stale config was loaded from Flash. */
-    device_config.RadioInit.FrequencyBase = 491300000;
+    device_config.RadioInit.FrequencyBase = 490300000;
     device_config.RadioInit.FrequencyStep = 0;
     device_config.RadioInit.FrequencyChannelNumber = 0;
     device_config.RadioInit.ModulationSelect = MOD_2FSK;
-    device_config.RadioInit.DataRate = 10000;
-    device_config.RadioInit.TxDeviation = 10000;
-    device_config.RadioInit.RxDeviation = 10000;
+    device_config.RadioInit.DataRate = 50000;
+    device_config.RadioInit.TxDeviation = 25000;
+    device_config.RadioInit.RxDeviation = 25000;
     device_config.RadioInit.PowerSelect = POWER_LDO_0402;
     device_config.RadioInit.Power = POWER_20dBm;
-    device_config.tx_mode = 2;
+    device_config.tx_mode = 0;
     device_config.tx_period = 50;
     printf("RF: freq=%lu rate=%lu dev=%lu\r\n",
         (unsigned long)device_config.RadioInit.FrequencyBase,
@@ -2159,7 +2159,7 @@ void DeviceConfig_Init(DeviceConfig *config)
     config->RadioInit.RxDeviation = 25000;
     config->RadioInit.PowerSelect = POWER_LDO_0402;
     config->RadioInit.Power = POWER_20dBm;
-    config->tx_mode = 2;
+    config->tx_mode = 0;
     config->rf_mode = 2;
 		config->tx_period = 50;
     config->crc = DeviceConfig_CalculateCRC(config);
@@ -2350,12 +2350,9 @@ void Firmware_App(void)
 		MX_TIM2_Init_Ms(100);
 		__HAL_TIM_CLEAR_IT(&TIM2_InitStruct, TIM_IT_UPDATE);
 
-		/* PingPong auto-start on power-up; role comes from PINGPONG_ROLE_DEFAULT.
-		   Boards flashed with 0 and 1 start sending/receiving immediately,
-		   without waiting for any AT command. */
-		printf("PingPong auto-start, role=%s (0=PING send, 1=PONG recv)\r\n",
-		       g_pingpong_role == 0 ? "PING" : "PONG");
-		PingPong_Test();
+				/* PINGPONG auto-start disabled: the state machine would take over
+		   the radio. Start it on demand with AT+PINGPONG. */
+		// PingPong_Test();
 
 		while (1)
 		{
